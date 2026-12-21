@@ -3,7 +3,8 @@
 Beschermt de hoofdzekering. Elke seconde leest hij de stroom per fase, en
 zo nodig verlaagt hij de dynamische circuitlimiet van de Easee, schakelt
 hij apparaten af of pauzeert hij het laden. Prijsgestuurd laden blijft bij
-je energieleverancier.
+je energieleverancier of in Home Assistant; de load balancer kan wel een
+plafond voor de laadstroom volgen dat Home Assistant zet (`ceiling`).
 
 De add-on gebruikt een voorgebouwd image van ghcr.io; de broncode staat in
 een privé-repository.
@@ -62,6 +63,12 @@ charger:
   # bijvoorbeeld een template-sensor. Elke andere state, of geen car,
   # betekent het strengste profiel.
   car: sensor.<auto-aan-de-laadpaal>
+  # Optioneel: een plafond voor de circuitlimiet per fase, in A. Een entity
+  # met een getal, bijvoorbeeld een input_number die een automation in de
+  # dure uren verlaagt. De load balancer neemt het laagste van wat de
+  # zekering toelaat en het plafond, maar nooit minder dan min_amps van de
+  # auto. Geen getal of 0 betekent geen plafond.
+  # ceiling: input_number.<max-laadstroom>
 
 cars:
   - name: zoe
